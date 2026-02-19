@@ -1,0 +1,23 @@
+<section class="presentation" aria-labelledby="presentation-title">
+  <div class="presentation__avatar-wrap">
+    <img
+      class="presentation__avatar"
+      src="assets/perfil.png"
+      alt="Foto de perfil de Rafael Martinez"
+    />
+  </div>
+
+  <div class="presentation__content">
+    <h1 id="presentation-title" class="presentation__title">
+      {{ greetingText }}<span class="typing-caret" aria-hidden="true"></span>
+    </h1>
+
+    <p class="presentation__description">
+      {{ bioText }}<span class="typing-caret typing-caret--soft" aria-hidden="true"></span>
+    </p>
+
+    <button type="button" class="presentation__cta" (click)="scrollToTrajectory()">
+      Ver trajetoria
+    </button>
+  </div>
+</section>

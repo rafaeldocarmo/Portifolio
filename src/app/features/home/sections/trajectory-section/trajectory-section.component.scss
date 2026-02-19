@@ -1,0 +1,13 @@
+
+.trajectory {
+  width: min(1100px, 92vw);
+  min-height: 72vh;
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+.trajectory h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  color: #0f172a;
+}
