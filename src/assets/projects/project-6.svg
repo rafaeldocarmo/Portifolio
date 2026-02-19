@@ -1,0 +1,15 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g6" x1="1200" y1="0" x2="0" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#334155"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" rx="24" fill="url(#g6)"/>
+  <g opacity="0.35">
+    <rect x="180" y="180" width="280" height="280" rx="18" fill="white"/>
+    <rect x="510" y="180" width="280" height="280" rx="18" fill="white"/>
+    <rect x="840" y="180" width="180" height="280" rx="18" fill="white"/>
+  </g>
+  <text x="600" y="610" text-anchor="middle" fill="white" font-size="70" font-family="Arial, sans-serif">Project Visual</text>
+</svg>

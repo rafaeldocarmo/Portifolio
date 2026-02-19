@@ -1,0 +1,80 @@
+{
+  "professional": [
+    {
+      "title": "Plataforma Corporativa de Atendimento",
+      "image": "assets/projects/project-1.svg",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin posuere, felis id ullamcorper efficitur, velit lacus malesuada ex, nec luctus nibh erat vitae mauris.",
+      "technologies": ["Angular", "TypeScript", "SCSS", "Node.js"],
+      "githubUrl": "https://github.com/",
+      "liveUrl": "https://example.com"
+    },
+    {
+      "title": "Dashboard de Indicadores Comerciais",
+      "image": "assets/projects/project-2.svg",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer pulvinar metus a lacus feugiat, in aliquet ipsum vestibulum.",
+      "technologies": ["Angular", "RxJS", "NgRx", "Chart.js"],
+      "githubUrl": "https://github.com/",
+      "liveUrl": "https://example.com"
+    },
+    {
+      "title": "Portal Interno de Equipes",
+      "image": "assets/projects/project-3.svg",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vel consequat mi, in gravida nunc. Aenean et nulla non risus consequat dictum.",
+      "technologies": ["Angular", "Jest", "Sass", "REST API"],
+      "githubUrl": "https://github.com/",
+      "liveUrl": "https://example.com"
+    }
+  ],
+  "personal": [
+    {
+      "title": "Portifolio Interativo",
+      "image": "assets/projects/project-4.svg",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque commodo condimentum lacinia. Aliquam erat volutpat.",
+      "technologies": ["Angular", "SCSS", "Figma", "Vercel"],
+      "githubUrl": "https://github.com/",
+      "liveUrl": "https://example.com"
+    },
+    {
+      "title": "Aplicativo de Tarefas",
+      "image": "assets/projects/project-5.svg",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at nunc quis justo tempor pulvinar. Nulla facilisi.",
+      "technologies": ["TypeScript", "Angular", "Firebase", "PWA"],
+      "githubUrl": "https://github.com/",
+      "liveUrl": "https://example.com"
+    },
+    {
+      "title": "Gerador de Conteudo",
+      "image": "assets/projects/project-6.svg",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent a orci vitae arcu posuere malesuada vitae nec ante.",
+      "technologies": ["Angular", "OpenAI API", "Node.js", "Docker"],
+      "githubUrl": "https://github.com/",
+      "liveUrl": "https://example.com"
+    }
+  ],
+  "academic": [
+    {
+      "title": "Sistema de Biblioteca Universitaria",
+      "image": "assets/projects/project-2.svg",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur posuere magna ac sem accumsan bibendum.",
+      "technologies": ["Java", "Spring", "PostgreSQL", "Angular"],
+      "githubUrl": "https://github.com/",
+      "liveUrl": "https://example.com"
+    },
+    {
+      "title": "Projeto de Visao Computacional",
+      "image": "assets/projects/project-1.svg",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed convallis purus a nisl consequat, at suscipit libero tincidunt.",
+      "technologies": ["Python", "OpenCV", "TensorFlow", "Flask"],
+      "githubUrl": "https://github.com/",
+      "liveUrl": "https://example.com"
+    },
+    {
+      "title": "Laboratorio de UX para Web",
+      "image": "assets/projects/project-3.svg",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean tempus lectus eu leo eleifend, vel suscipit mauris sodales.",
+      "technologies": ["Figma", "Angular", "SCSS", "Usability Testing"],
+      "githubUrl": "https://github.com/",
+      "liveUrl": "https://example.com"
+    }
+  ]
+}
