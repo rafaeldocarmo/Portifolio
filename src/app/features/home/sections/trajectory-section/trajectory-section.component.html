@@ -1,3 +1,52 @@
 <section id="trajectory-section" class="trajectory" aria-labelledby="trajectory-title">
-  <h2 id="trajectory-title">Trajetoria</h2>
+  <header class="trajectory__header">
+    <h2 id="trajectory-title" class="trajectory__title">Trajetoria</h2>
+
+    <div class="trajectory__toggle" role="tablist" aria-label="Filtro de trajetoria">
+      <button
+        type="button"
+        role="tab"
+        class="trajectory__toggle-btn"
+        [class.trajectory__toggle-btn--active]="activeMode === 'professional'"
+        [attr.aria-selected]="activeMode === 'professional'"
+        (click)="setMode('professional')"
+      >
+        Profissional
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        class="trajectory__toggle-btn"
+        [class.trajectory__toggle-btn--active]="activeMode === 'academic'"
+        [attr.aria-selected]="activeMode === 'academic'"
+        (click)="setMode('academic')"
+      >
+        Academico
+      </button>
+    </div>
+  </header>
+
+  <div class="trajectory__timeline" role="list" aria-live="polite">
+    @if (isLoading) {
+      <p class="trajectory__state">Carregando experiencias...</p>
+    } @else if (hasError) {
+      <p class="trajectory__state trajectory__state--error">
+        Nao foi possivel carregar as experiencias.
+      </p>
+    } @else if (activeExperiences.length === 0) {
+      <p class="trajectory__state">Nenhuma experiencia cadastrada para este filtro.</p>
+    } @else {
+      @for (experience of activeExperiences; track experience.title + experience.date) {
+        <article class="trajectory__item" role="listitem">
+          <span class="trajectory__marker" aria-hidden="true"></span>
+          <div class="trajectory__card">
+            <h3 class="trajectory__item-title">{{ experience.title }}</h3>
+            <p class="trajectory__item-date">{{ experience.date }}</p>
+            <p class="trajectory__item-description">{{ experience.description }}</p>
+          </div>
+        </article>
+      }
+    }
+  </div>
 </section>

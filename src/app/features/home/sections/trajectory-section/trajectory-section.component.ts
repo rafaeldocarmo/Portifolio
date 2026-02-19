@@ -1,4 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+
+type TrajectoryMode = 'professional' | 'academic';
+
+type Experience = {
+  title: string;
+  date: string;
+  description: string;
+};
+
+type TrajectoryData = Record<TrajectoryMode, Experience[]>;
 
 @Component({
   selector: 'app-trajectory-section',
@@ -7,4 +17,79 @@ import { Component } from '@angular/core';
   templateUrl: './trajectory-section.component.html',
   styleUrl: './trajectory-section.component.scss'
 })
-export class TrajectorySectionComponent {}
+export class TrajectorySectionComponent implements OnInit {
+  activeMode: TrajectoryMode = 'professional';
+  isLoading = true;
+  hasError = false;
+
+  private trajectoryData: TrajectoryData = {
+    professional: [],
+    academic: []
+  };
+
+  get activeExperiences(): Experience[] {
+    return this.trajectoryData[this.activeMode];
+  }
+
+  async ngOnInit(): Promise<void> {
+    await this.loadTrajectoryData();
+  }
+
+  setMode(mode: TrajectoryMode): void {
+    this.activeMode = mode;
+  }
+
+  private async loadTrajectoryData(): Promise<void> {
+    this.isLoading = true;
+    this.hasError = false;
+
+    try {
+      const response = await fetch('assets/data/trajectory-experiences.json');
+      if (!response.ok) {
+        throw new Error('Failed to load trajectory data.');
+      }
+
+      const jsonData: unknown = await response.json();
+      this.trajectoryData = this.mapTrajectoryData(jsonData);
+    } catch {
+      this.hasError = true;
+      this.trajectoryData = { professional: [], academic: [] };
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  private mapTrajectoryData(jsonData: unknown): TrajectoryData {
+    if (!this.isRecord(jsonData)) {
+      return { professional: [], academic: [] };
+    }
+
+    return {
+      professional: this.mapExperiences(jsonData['professional']),
+      academic: this.mapExperiences(jsonData['academic'])
+    };
+  }
+
+  private mapExperiences(value: unknown): Experience[] {
+    if (!Array.isArray(value)) {
+      return [];
+    }
+
+    return value
+      .filter((item): item is Record<string, unknown> => this.isRecord(item))
+      .map((item) => ({
+        title: this.asString(item['title']),
+        date: this.asString(item['date']),
+        description: this.asString(item['description'])
+      }))
+      .filter((item) => item.title.length > 0 && item.date.length > 0 && item.description.length > 0);
+  }
+
+  private isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null;
+  }
+
+  private asString(value: unknown): string {
+    return typeof value === 'string' ? value.trim() : '';
+  }
+}

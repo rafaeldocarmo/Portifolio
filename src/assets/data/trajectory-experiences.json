@@ -1,0 +1,36 @@
+{
+  "professional": [
+    {
+      "title": "Frontend Developer - Empresa Alpha",
+      "date": "Jan 2024 - Atual",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet."
+    },
+    {
+      "title": "Desenvolvedor Full Stack - Empresa Beta",
+      "date": "Mar 2022 - Dez 2023",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed odio dui. Cras mattis consectetur purus sit amet fermentum."
+    },
+    {
+      "title": "Estagio em Desenvolvimento - Empresa Gama",
+      "date": "Fev 2021 - Fev 2022",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Praesent commodo cursus magna vel scelerisque nisl consectetur."
+    }
+  ],
+  "academic": [
+    {
+      "title": "Pos-graduacao em Engenharia de Software",
+      "date": "2024 - 2025",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper."
+    },
+    {
+      "title": "Bacharelado em Ciencia da Computacao",
+      "date": "2019 - 2023",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla sed consectetur."
+    },
+    {
+      "title": "Curso Tecnico em Informatica",
+      "date": "2017 - 2018",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis."
+    }
+  ]
+}
