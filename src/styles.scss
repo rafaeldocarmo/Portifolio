@@ -16,6 +16,17 @@ body {
   min-height: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   background-color: var(--bg-base);
@@ -31,4 +42,13 @@ body {
         transparent 1px
       );
   background-size: 50px 50px;
+}
+
+#presentation-section,
+#trajectory-section,
+#projects-section,
+#skills-section,
+#contact-section {
+  min-height: 100dvh;
+  scroll-margin-top: 112px;
 }

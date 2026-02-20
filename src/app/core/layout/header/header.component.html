@@ -1,1 +1,24 @@
-<p>header works!</p>
+<header class="header" [class.header--scrolling]="isScrolling" aria-label="Navegacao principal">
+  <nav class="header__nav">
+    <span
+      class="header__active-indicator"
+      [style.width.px]="indicatorWidth"
+      [style.transform]="'translateX(' + indicatorLeft + 'px)'"
+      [class.header__active-indicator--visible]="indicatorWidth > 0"
+      aria-hidden="true"
+    ></span>
+
+    @for (item of navItems; track item.sectionId) {
+      <button
+        #navButton
+        type="button"
+        class="header__nav-btn"
+        [attr.data-section-id]="item.sectionId"
+        [class.header__nav-btn--active]="activeSectionId === item.sectionId"
+        (click)="scrollToSection(item.sectionId)"
+      >
+        {{ item.label }}
+      </button>
+    }
+  </nav>
+</header>

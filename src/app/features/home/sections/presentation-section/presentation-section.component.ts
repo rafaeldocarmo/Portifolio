@@ -10,7 +10,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 export class PresentationSectionComponent implements OnInit, OnDestroy {
   private readonly greetingFullText = 'Olá, meu nome é Rafael Martinez.';
   private readonly bioFullText =
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+    'Desenvolvedor Front-end com experiência em React, JavaScript e TypeScript, focado na construção de aplicações web escaláveis, performáticas e bem estruturadas. Atuo na integração com APIs REST e colaboração com times multidisciplinares, priorizando qualidade de código e boas práticas.';
 
   greetingText = '';
   bioText = '';

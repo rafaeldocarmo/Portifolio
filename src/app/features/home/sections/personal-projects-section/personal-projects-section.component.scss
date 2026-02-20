@@ -2,7 +2,10 @@
 .projects {
   width: min(1100px, 92vw);
   margin: 0 auto;
-  padding: 4.5rem 0 3rem;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .projects__header {
@@ -196,7 +199,7 @@
 
 @media (max-width: 760px) {
   .projects {
-    padding: 3.2rem 0 2.4rem;
+    padding: 1.5rem 0;
   }
 
   .projects__toggle-btn {
