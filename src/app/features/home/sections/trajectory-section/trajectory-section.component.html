@@ -43,7 +43,11 @@
           <div class="trajectory__card">
             <h3 class="trajectory__item-title">{{ experience.title }}</h3>
             <p class="trajectory__item-date">{{ experience.date }}</p>
-            <p class="trajectory__item-description">{{ experience.description }}</p>
+            <ul class="trajectory__item-description-list">
+              @for (line of experience.description; track line) {
+                <li class="trajectory__item-description">{{ line }}</li>
+              }
+            </ul>
           </div>
         </article>
       }

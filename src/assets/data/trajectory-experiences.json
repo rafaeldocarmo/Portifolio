@@ -1,36 +1,40 @@
 {
   "professional": [
     {
-      "title": "Frontend Developer - Empresa Alpha",
-      "date": "Jan 2024 - Atual",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet."
+      "title": "Analista de Sistemas (SalesForce) - Global Hitss",
+      "date": "Out 2024 - Atual",
+      "description": [
+        "Implementei monitoramento e observabilidade de sistemas críticos utilizando Dynatrace, criando mais de 40 monitores automatizados, reduzindo incidentes e aumentando a confiabilidade das aplicações em produção.",
+        "Desenvolvi scripts e automações em Python para coleta, transformação e geração de bases de dados gerenciais, otimizando processos operacionais e reduzindo esforço manual recorrente.",
+        "Atuei em integrações via APIs REST, oferecendo suporte a códigos em JavaScript e Apex, garantindo estabilidade, segurança e performance dos serviços.",
+        "Desenvolvi uma automação utilizando Next.js para geração automática de scripts SQL a partir de relatórios internos, aumentando significativamente a velocidade de atualização de bases de dados.",
+        "Colaborei diretamente com squads de desenvolvimento na análise de incidentes, prevenção de falhas e melhorias contínuas de performance         e arquitetura."
+      ]
     },
     {
-      "title": "Desenvolvedor Full Stack - Empresa Beta",
-      "date": "Mar 2022 - Dez 2023",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed odio dui. Cras mattis consectetur purus sit amet fermentum."
-    },
-    {
-      "title": "Estagio em Desenvolvimento - Empresa Gama",
-      "date": "Fev 2021 - Fev 2022",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Praesent commodo cursus magna vel scelerisque nisl consectetur."
+      "title": "Desenvolvedor Front End - Catskillet",
+      "date": "Dez 2022 - Out 2024",
+      "description": [
+        "Desenvolvi interfaces web responsivas utilizando React, TypeScript e JavaScript, com foco em experiência do usuário (UX), acessibilidade e performance.",
+        "Criei e mantive componentes funcionais utilizando React Hooks (useState, useEffect, useContext) e Context API para gerenciamento de estado.",
+        "Atuei no desenvolvimento de Progressive Web Apps (PWAs) voltadas a alto volume de usuários, incluindo aplicação de autoatendimento utilizada em eventos da Google e IBC, com milhares de acessos simultâneos.",
+        "Contribuí no desenvolvimento front‑end do novo site da Everest.inc, utilizando Angular JS, atuando em conjunto com design e back‑end na componentização e aplicação de boas práticas de UI/UX.",
+        "Integrei o front‑end com APIs REST, realizando consumo de dados, tratamento de estados de carregamento e erro, e otimização do tempo de resposta da aplicação.",
+        "Utilizei Docker para containerização de aplicações front‑end, padronização de ambientes de desenvolvimento e suporte ao deploy, com versionamento de código via Git.",
+        "Atuei em metodologias ágeis (Scrum e Kanban), participando de dailies, plannings e reviews, com gestão de tarefas por meio de ferramentas como Jira, Trello e ClickUp."
+      ]
     }
   ],
   "academic": [
     {
-      "title": "Pos-graduacao em Engenharia de Software",
-      "date": "2024 - 2025",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper."
+      "title": "MBA em Engenharia de Software - Universidade de São Paulo",
+      "date": "2026 - 2027",
+      "description": "Formação focada em engenharia de software, arquitetura de sistemas, qualidade de código e boas práticas de desenvolvimento."
     },
     {
-      "title": "Bacharelado em Ciencia da Computacao",
-      "date": "2019 - 2023",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla sed consectetur."
-    },
-    {
-      "title": "Curso Tecnico em Informatica",
-      "date": "2017 - 2018",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis."
+      "title": "Bacharelado em Sistemas de Informação - Universidade Presbiterian Mackenzie",
+      "date": "2022 - 2025",
+      "description": "Formação com foco em desenvolvimento de software, banco de dados, programação orientada a objetos e metodologias ágeis."
     }
   ]
 }

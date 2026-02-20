@@ -5,7 +5,7 @@ type TrajectoryMode = 'professional' | 'academic';
 type Experience = {
   title: string;
   date: string;
-  description: string;
+  description: string[];
 };
 
 type TrajectoryData = Record<TrajectoryMode, Experience[]>;
@@ -80,9 +80,29 @@ export class TrajectorySectionComponent implements OnInit {
       .map((item) => ({
         title: this.asString(item['title']),
         date: this.asString(item['date']),
-        description: this.asString(item['description'])
+        description: this.asDescriptionLines(item['description'])
       }))
-      .filter((item) => item.title.length > 0 && item.date.length > 0 && item.description.length > 0);
+      .filter(
+        (item) =>
+          item.title.length > 0 &&
+          item.date.length > 0 &&
+          item.description.length > 0
+      );
+  }
+  private asDescriptionLines(value: unknown): string[] {
+    if (Array.isArray(value)) {
+      return value
+        .filter((line): line is string => typeof line === 'string')
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0);
+    }
+
+    if (typeof value === 'string') {
+      const trimmed = value.trim();
+      return trimmed.length > 0 ? [trimmed] : [];
+    }
+
+    return [];
   }
 
   private isRecord(value: unknown): value is Record<string, unknown> {

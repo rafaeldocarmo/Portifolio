@@ -1,0 +1,23 @@
+<section class="skills" aria-labelledby="skills-title">
+  <header class="skills__header">
+    <h2 id="skills-title" class="skills__title">Habilidades</h2>
+  </header>
+
+  <div class="skills__grid" role="list" aria-live="polite">
+    @if (isLoading) {
+      <p class="skills__state">Carregando habilidades...</p>
+    } @else if (hasError) {
+      <p class="skills__state skills__state--error">Nao foi possivel carregar as habilidades.</p>
+    } @else if (skills.length === 0) {
+      <p class="skills__state">Nenhuma habilidade cadastrada.</p>
+    } @else {
+      @for (skill of skills; track skill.name) {
+        <article class="skill-card" role="listitem">
+          <span class="skill-card__icon" aria-hidden="true">{{ skill.icon }}</span>
+          <h3 class="skill-card__name">{{ skill.name }}</h3>
+          <p class="skill-card__experience">{{ skill.experience }} de experiencia</p>
+        </article>
+      }
+    }
+  </div>
+</section>

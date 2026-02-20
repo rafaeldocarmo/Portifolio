@@ -1,0 +1,12 @@
+{
+  "skills": [
+    { "icon": "???", "name": "Angular", "experience": "3 anos" },
+    { "icon": "??", "name": "TypeScript", "experience": "4 anos" },
+    { "icon": "??", "name": "SCSS", "experience": "4 anos" },
+    { "icon": "??", "name": "Node.js", "experience": "3 anos" },
+    { "icon": "??", "name": "Docker", "experience": "2 anos" },
+    { "icon": "??", "name": "AWS", "experience": "2 anos" },
+    { "icon": "??", "name": "Jest", "experience": "2 anos" },
+    { "icon": "???", "name": "PostgreSQL", "experience": "3 anos" }
+  ]
+}
