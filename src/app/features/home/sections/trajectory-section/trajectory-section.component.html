@@ -29,13 +29,13 @@
 
   <div class="trajectory__timeline" role="list" aria-live="polite">
     @if (isLoading) {
-      <p class="trajectory__state">Carregando experiencias...</p>
+      <p class="trajectory__state">Carregando experiências...</p>
     } @else if (hasError) {
       <p class="trajectory__state trajectory__state--error">
-        Nao foi possivel carregar as experiencias.
+        Nao foi possivel carregar as experiências.
       </p>
     } @else if (activeExperiences.length === 0) {
-      <p class="trajectory__state">Nenhuma experiencia cadastrada para este filtro.</p>
+      <p class="trajectory__state">Nenhuma experiência cadastrada para este filtro.</p>
     } @else {
       @for (experience of activeExperiences; track experience.title + experience.date) {
         <article class="trajectory__item" role="listitem">

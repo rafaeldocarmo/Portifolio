@@ -37,6 +37,18 @@
   border: 1px solid rgba(148, 163, 184, 0.24);
   background: linear-gradient(160deg, rgba(255, 255, 255, 1), rgba(248, 250, 252, 1));
   box-shadow: 0 16px 30px -26px rgba(30, 64, 175, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.skills__grid--revealed .skill-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .skill-card__icon {

@@ -1,9 +1,21 @@
-<section id="skills-section" class="skills" aria-labelledby="skills-title">
+<section
+  id="skills-section"
+  #skillsSection
+  class="skills"
+  aria-labelledby="skills-title"
+>
   <header class="skills__header">
     <h2 id="skills-title" class="skills__title">Habilidades</h2>
   </header>
 
-  <div class="skills__grid" role="list" aria-live="polite">
+  <div
+    class="skills__grid"
+    role="list"
+    aria-live="polite"
+    [@skillsListAnimation]="skillsAnimationKey"
+    (@skillsListAnimation.done)="onSkillsAnimationDone()"
+    [class.skills__grid--revealed]="isAnimationSettled"
+  >
     @if (isLoading) {
       <p class="skills__state">Carregando habilidades...</p>
     } @else if (hasError) {
@@ -17,7 +29,7 @@
             <img class="skill-card__icon-image" [src]="skill.icon" alt="" loading="lazy" />
           </span>
           <h3 class="skill-card__name">{{ skill.name }}</h3>
-          <p class="skill-card__experience">{{ skill.experience }} de experiencia</p>
+          <p class="skill-card__experience">{{ skill.experience }} de experiência</p>
         </article>
       }
     }

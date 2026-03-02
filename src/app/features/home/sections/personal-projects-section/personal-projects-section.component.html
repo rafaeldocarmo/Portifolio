@@ -1,4 +1,9 @@
-<section id="projects-section" class="projects" aria-labelledby="projects-title">
+<section
+  id="projects-section"
+  #projectsSection
+  class="projects"
+  aria-labelledby="projects-title"
+>
   <header class="projects__header">
     <h2 id="projects-title" class="projects__title">Projetos</h2>
 
@@ -38,7 +43,14 @@
     </div>
   </header>
 
-  <div class="projects__grid" role="list" aria-live="polite">
+  <div
+    class="projects__grid"
+    role="list"
+    aria-live="polite"
+    [@projectsCardsAnimation]="projectsAnimationKey"
+    (@projectsCardsAnimation.done)="onProjectsAnimationDone()"
+    [class.projects__grid--revealed]="isAnimationSettled"
+  >
     @if (isLoading) {
       <p class="projects__state">Carregando projetos...</p>
     } @else if (hasError) {

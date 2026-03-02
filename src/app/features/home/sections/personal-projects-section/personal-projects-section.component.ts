@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
 type ProjectMode = 'professional' | 'personal' | 'academic';
 
@@ -18,13 +19,52 @@ type ProjectsData = Record<ProjectMode, ProjectItem[]>;
   standalone: true,
   imports: [],
   templateUrl: './personal-projects-section.component.html',
-  styleUrl: './personal-projects-section.component.scss'
+  styleUrl: './personal-projects-section.component.scss',
+  animations: [
+    trigger('projectsCardsAnimation', [
+      transition('* => *', [
+        query(
+          '.project-card',
+          [
+            style({
+              opacity: 0,
+              transform: 'translateX(100vw)',
+              visibility: 'hidden',
+              pointerEvents: 'none'
+            }),
+            stagger('90ms', [
+              animate('0ms', style({ visibility: 'visible' })),
+              animate(
+                '1100ms cubic-bezier(0.16, 1, 0.3, 1)',
+                style({
+                  opacity: 1,
+                  transform: 'translateX(0)',
+                  visibility: 'visible',
+                  pointerEvents: 'auto'
+                })
+              )
+            ])
+          ],
+          { optional: true }
+        )
+      ])
+    ])
+  ]
 })
-export class PersonalProjectsSectionComponent implements OnInit {
+export class PersonalProjectsSectionComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChild('projectsSection') projectsSection?: ElementRef<HTMLElement>;
+
   activeMode: ProjectMode = 'professional';
   isLoading = true;
   hasError = false;
+  isSectionInView = false;
+  projectsAnimationKey = 'projects-init';
+  isAnimationSettled = false;
   private readonly assetsVersion = Date.now();
+  private sectionObserver?: IntersectionObserver;
+  private hasEnteredView = false;
+  private pendingAnimation = false;
+  private animationRun = 0;
 
   private projectsData: ProjectsData = {
     professional: [],
@@ -38,10 +78,24 @@ export class PersonalProjectsSectionComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     await this.loadProjects();
+    if (this.hasEnteredView) {
+      this.queueProjectsAnimation();
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.observeSectionVisibility();
+  }
+
+  ngOnDestroy(): void {
+    this.sectionObserver?.disconnect();
   }
 
   setMode(mode: ProjectMode): void {
     this.activeMode = mode;
+    if (this.hasEnteredView) {
+      this.queueProjectsAnimation();
+    }
   }
 
   private async loadProjects(): Promise<void> {
@@ -63,6 +117,9 @@ export class PersonalProjectsSectionComponent implements OnInit {
       this.projectsData = { professional: [], personal: [], academic: [] };
     } finally {
       this.isLoading = false;
+      if (this.hasEnteredView && this.pendingAnimation) {
+        this.queueProjectsAnimation();
+      }
     }
   }
 
@@ -132,5 +189,74 @@ export class PersonalProjectsSectionComponent implements OnInit {
     return normalizedPath.includes('?')
       ? `${normalizedPath}&v=${this.assetsVersion}`
       : `${normalizedPath}?v=${this.assetsVersion}`;
+  }
+
+  private observeSectionVisibility(): void {
+    const sectionElement = this.projectsSection?.nativeElement;
+    if (!sectionElement) {
+      return;
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      this.onSectionEnteredView();
+      return;
+    }
+
+    this.sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === sectionElement && entry.isIntersecting) {
+            this.onSectionEnteredView();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    this.sectionObserver.observe(sectionElement);
+  }
+
+  private onSectionEnteredView(): void {
+    if (this.hasEnteredView) {
+      return;
+    }
+
+    this.hasEnteredView = true;
+    this.isSectionInView = true;
+    this.sectionObserver?.disconnect();
+    this.queueProjectsAnimation();
+  }
+
+  private queueProjectsAnimation(): void {
+    if (!this.hasEnteredView) {
+      return;
+    }
+
+    if (this.isLoading || this.hasError || this.activeProjects.length === 0) {
+      this.pendingAnimation = true;
+      return;
+    }
+
+    this.pendingAnimation = false;
+
+    if (typeof window === 'undefined') {
+      this.runProjectsAnimation();
+      return;
+    }
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        this.runProjectsAnimation();
+      });
+    });
+  }
+
+  private runProjectsAnimation(): void {
+    this.isAnimationSettled = false;
+    this.projectsAnimationKey = `projects-${this.activeMode}-${++this.animationRun}`;
+  }
+
+  onProjectsAnimationDone(): void {
+    this.isAnimationSettled = true;
   }
 }

@@ -3,7 +3,7 @@
   width: min(1100px, 92vw);
   margin: 0 auto;
   padding: 1.5rem 0;
-  padding-top: 80px;
+  margin-top: 80px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -48,7 +48,7 @@
   transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
-.projects__toggle-btn:hover {
+.projects__toggle-btn:not(.projects__toggle-btn--active):hover {
   background: rgba(219, 234, 254, 0.68);
 }
 
@@ -70,15 +70,27 @@
   border: 1px solid rgba(148, 163, 184, 0.24);
   background: linear-gradient(165deg, rgba(255, 255, 255, 1), rgba(248, 250, 252, 1));
   box-shadow: 0 20px 34px -24px rgba(30, 64, 175, 0.45);
-  transition: transform 190ms ease, box-shadow 190ms ease;
+  transition: translate 190ms ease, box-shadow 190ms ease;
   padding: 8px;
   display: flex;
   flex-direction: column;
   height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(100vw);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.projects__grid--revealed .project-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  pointer-events: auto;
 }
 
 .project-card:hover {
-  transform: translateY(-3px);
+  translate: 0 -3px;
   box-shadow: 0 28px 44px -28px rgba(30, 64, 175, 0.5);
 }
 

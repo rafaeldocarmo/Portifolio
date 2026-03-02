@@ -2,7 +2,7 @@
   width: min(1100px, 92vw);
   margin: 0 auto;
   padding: 1.5rem 0;
-  padding-top: 80px;
+  margin-top: 80px;
   display: flex;
   flex-direction: column;
 }
@@ -46,7 +46,7 @@
   transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
-.trajectory__toggle-btn:hover {
+.trajectory__toggle-btn:not(.trajectory__toggle-btn--active):hover {
   background: rgba(219, 234, 254, 0.68);
 }
 

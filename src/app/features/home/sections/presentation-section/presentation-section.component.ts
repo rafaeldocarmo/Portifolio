@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { PageScrollService } from '../../../../core/services/page-scroll.service';
 
 @Component({
   selector: 'app-presentation-section',
@@ -8,6 +9,8 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
   styleUrl: './presentation-section.component.scss'
 })
 export class PresentationSectionComponent implements OnInit, OnDestroy {
+  constructor(private readonly pageScrollService: PageScrollService) {}
+
   private readonly greetingFullText = 'Olá, meu nome é Rafael Martinez.';
   private readonly bioFullText =
     'Sou Desenvolvedor Front-end com experiência em React, JavaScript e TypeScript, focado na construção de aplicações web escaláveis, performáticas e bem estruturadas. Atuo na integração com APIs REST e colaboração com times multidisciplinares, priorizando qualidade de código e boas práticas.';
@@ -72,15 +75,7 @@ export class PresentationSectionComponent implements OnInit, OnDestroy {
     }, ms);
   }
 
-  scrollToTrajectory(): void {
-    const trajectorySection = document.getElementById('trajectory-section');
-    if (!trajectorySection) {
-      return;
-    }
-
-    trajectorySection.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
+  async scrollToTrajectory(): Promise<void> {
+    await this.pageScrollService.scrollToSection('trajectory-section');
   }
 }
