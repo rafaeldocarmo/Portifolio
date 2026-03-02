@@ -1,4 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  AfterViewInit,
+  ElementRef,
+  ViewChildren,
+  QueryList
+} from '@angular/core';
 
 type TrajectoryMode = 'professional' | 'academic';
 
@@ -10,6 +17,8 @@ type Experience = {
 
 type TrajectoryData = Record<TrajectoryMode, Experience[]>;
 
+
+
 @Component({
   selector: 'app-trajectory-section',
   standalone: true,
@@ -17,7 +26,10 @@ type TrajectoryData = Record<TrajectoryMode, Experience[]>;
   templateUrl: './trajectory-section.component.html',
   styleUrl: './trajectory-section.component.scss'
 })
-export class TrajectorySectionComponent implements OnInit {
+export class TrajectorySectionComponent implements OnInit, AfterViewInit  {
+  ngAfterViewInit(): void {
+    this.initObserver();
+  }
   activeMode: TrajectoryMode = 'professional';
   isLoading = true;
   hasError = false;
@@ -112,4 +124,38 @@ export class TrajectorySectionComponent implements OnInit {
   private asString(value: unknown): string {
     return typeof value === 'string' ? value.trim() : '';
   }
+
+  @ViewChildren('card') cards!: QueryList<ElementRef>;
+
+  private observer?: IntersectionObserver;
+
+  private initObserver(): void {
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('trajectory__card--visible');
+            this.observer?.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.2
+      }
+    );
+
+    this.cards.changes.subscribe(() => {
+      this.observeCards();
+    });
+
+    this.observeCards();
+  }
+
+  private observeCards(): void {
+    this.cards.forEach((card) => {
+      this.observer?.observe(card.nativeElement);
+    });
+  }
+
+  
 }

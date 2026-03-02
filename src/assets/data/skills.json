@@ -1,12 +1,16 @@
 {
   "skills": [
-    { "icon": "???", "name": "Angular", "experience": "3 anos" },
-    { "icon": "??", "name": "TypeScript", "experience": "4 anos" },
-    { "icon": "??", "name": "SCSS", "experience": "4 anos" },
-    { "icon": "??", "name": "Node.js", "experience": "3 anos" },
-    { "icon": "??", "name": "Docker", "experience": "2 anos" },
-    { "icon": "??", "name": "AWS", "experience": "2 anos" },
-    { "icon": "??", "name": "Jest", "experience": "2 anos" },
-    { "icon": "???", "name": "PostgreSQL", "experience": "3 anos" }
+    { "icon": "assets/skills/react.png", "name": "React", "experience": "3 anos" },
+    { "icon": "assets/skills/html.png", "name": "HTML", "experience": "3 anos" },
+    { "icon": "assets/skills/css.png", "name": "CSS", "experience": "3 anos" },
+    { "icon": "assets/skills/mySQL.png", "name": "MySQL", "experience": "3 anos" },
+    { "icon": "assets/skills/js.png", "name": "JavaScript", "experience": "3 anos" },
+    { "icon": "assets/skills/docker.png", "name": "Docker", "experience": "2 anos" },
+    { "icon": "assets/skills/angular.png", "name": "Angular", "experience": "1 ano" },
+    { "icon": "assets/skills/typescript.png", "name": "TypeScript", "experience": "1 ano" },
+    { "icon": "assets/skills/next.png", "name": "Next JS", "experience": "1 ano" },
+    { "icon": "assets/skills/node.png", "name": "Node.js", "experience": "1 ano" },
+    { "icon": "assets/skills/aws.png", "name": "AWS", "experience": "1 ano" },
+    { "icon": "assets/skills/postgresql.png", "name": "PostgreSQL", "experience": "1 ano" }
   ]
 }

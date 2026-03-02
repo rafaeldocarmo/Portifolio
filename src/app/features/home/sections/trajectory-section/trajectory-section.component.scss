@@ -2,9 +2,9 @@
   width: min(1100px, 92vw);
   margin: 0 auto;
   padding: 1.5rem 0;
+  padding-top: 80px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 
 .trajectory__header {
@@ -105,6 +105,17 @@
   border: 1px solid rgba(148, 163, 184, 0.24);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.74), rgba(248, 250, 252, 0.55));
   box-shadow: 0 16px 30px -26px rgba(30, 64, 175, 0.45);
+
+  /* Estado inicial */
+  opacity: 0;
+  transform: translateY(-100px);
+  transition: opacity 1000ms ease, transform 1000ms ease;
+}
+
+/* Quando visível */
+.trajectory__card--visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .trajectory__item-title {

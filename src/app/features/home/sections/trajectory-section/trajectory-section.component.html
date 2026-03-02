@@ -40,7 +40,7 @@
       @for (experience of activeExperiences; track experience.title + experience.date) {
         <article class="trajectory__item" role="listitem">
           <span class="trajectory__marker" aria-hidden="true"></span>
-          <div class="trajectory__card">
+          <div class="trajectory__card" #card>
             <h3 class="trajectory__item-title">{{ experience.title }}</h3>
             <p class="trajectory__item-date">{{ experience.date }}</p>
             <ul class="trajectory__item-description-list">

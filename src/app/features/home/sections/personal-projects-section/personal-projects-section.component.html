@@ -56,30 +56,35 @@
           />
 
           <div class="project-card__content">
-            <h3 class="project-card__title">{{ project.title }}</h3>
-            <p class="project-card__description">{{ project.description }}</p>
-
-            <ul class="project-card__tech-list" aria-label="Tecnologias utilizadas">
-              @for (tech of project.technologies; track tech) {
-                <li class="project-card__tech-item">{{ tech }}</li>
-              }
-            </ul>
+            <div class="project-card__content-text">
+                <h3 class="project-card__title">{{ project.title }}</h3>
+                <p class="project-card__description">{{ project.description }}</p>
+    
+                <ul class="project-card__tech-list" aria-label="Tecnologias utilizadas">
+                  @for (tech of project.technologies; track tech) {
+                    <li class="project-card__tech-item">{{ tech }}</li>
+                  }
+                </ul>
+            </div>
 
             <div class="project-card__links">
-              <a
-                class="project-card__link"
-                [href]="project.githubUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 2a10 10 0 0 0-3.162 19.488c.5.092.684-.216.684-.48v-1.72c-2.782.604-3.37-1.177-3.37-1.177-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.53 1.03 1.53 1.03.892 1.53 2.341 1.087 2.91.831.09-.646.35-1.087.636-1.337-2.22-.252-4.555-1.11-4.555-4.94 0-1.09.388-1.98 1.028-2.677-.103-.252-.446-1.267.098-2.64 0 0 .84-.268 2.75 1.022A9.57 9.57 0 0 1 12 6.844c.85.004 1.706.114 2.505.334 1.909-1.29 2.748-1.022 2.748-1.022.545 1.373.202 2.388.1 2.64.639.697 1.027 1.587 1.027 2.677 0 3.84-2.338 4.685-4.566 4.932.359.31.678.922.678 1.858v2.754c0 .266.182.576.69.478A10 10 0 0 0 12 2Z"
-                  />
-                </svg>
-                GitHub
-              </a>
+              @if (project.githubUrl !== ""){
+                <a
+                  class="project-card__link"
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2a10 10 0 0 0-3.162 19.488c.5.092.684-.216.684-.48v-1.72c-2.782.604-3.37-1.177-3.37-1.177-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.53 1.03 1.53 1.03.892 1.53 2.341 1.087 2.91.831.09-.646.35-1.087.636-1.337-2.22-.252-4.555-1.11-4.555-4.94 0-1.09.388-1.98 1.028-2.677-.103-.252-.446-1.267.098-2.64 0 0 .84-.268 2.75 1.022A9.57 9.57 0 0 1 12 6.844c.85.004 1.706.114 2.505.334 1.909-1.29 2.748-1.022 2.748-1.022.545 1.373.202 2.388.1 2.64.639.697 1.027 1.587 1.027 2.677 0 3.84-2.338 4.685-4.566 4.932.359.31.678.922.678 1.858v2.754c0 .266.182.576.69.478A10 10 0 0 0 12 2Z"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+              }
 
+            @if (project.liveUrl !== ""){
               <a
                 class="project-card__link project-card__link--live"
                 [href]="project.liveUrl"
@@ -93,6 +98,7 @@
                 </svg>
                 Aplicacao
               </a>
+            } 
             </div>
           </div>
         </article>

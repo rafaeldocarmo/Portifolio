@@ -7,8 +7,8 @@ type ProjectItem = {
   image: string;
   description: string;
   technologies: string[];
-  githubUrl: string;
-  liveUrl: string;
+  githubUrl: string | null;
+  liveUrl: string  | null;
 };
 
 type ProjectsData = Record<ProjectMode, ProjectItem[]>;
@@ -24,6 +24,7 @@ export class PersonalProjectsSectionComponent implements OnInit {
   activeMode: ProjectMode = 'professional';
   isLoading = true;
   hasError = false;
+  private readonly assetsVersion = Date.now();
 
   private projectsData: ProjectsData = {
     professional: [],
@@ -48,7 +49,9 @@ export class PersonalProjectsSectionComponent implements OnInit {
     this.hasError = false;
 
     try {
-      const response = await fetch('assets/data/projects.json');
+      const response = await fetch(`assets/data/projects.json?v=${Date.now()}`, {
+        cache: 'no-store'
+      });
       if (!response.ok) {
         throw new Error('Failed to load projects');
       }
@@ -84,7 +87,7 @@ export class PersonalProjectsSectionComponent implements OnInit {
       .filter((item): item is Record<string, unknown> => this.isRecord(item))
       .map((item) => ({
         title: this.asString(item['title']),
-        image: this.asString(item['image']),
+        image: this.normalizeImagePath(this.asString(item['image'])),
         description: this.asString(item['description']),
         technologies: this.asStringArray(item['technologies']),
         githubUrl: this.asString(item['githubUrl']),
@@ -96,8 +99,8 @@ export class PersonalProjectsSectionComponent implements OnInit {
           item.image.length > 0 &&
           item.description.length > 0 &&
           item.technologies.length > 0 &&
-          item.githubUrl.length > 0 &&
-          item.liveUrl.length > 0
+          item.githubUrl.length >= 0 &&
+          item.liveUrl.length >= 0
       );
   }
 
@@ -118,5 +121,16 @@ export class PersonalProjectsSectionComponent implements OnInit {
       .filter((item): item is string => typeof item === 'string')
       .map((item) => item.trim())
       .filter((item) => item.length > 0);
+  }
+
+  private normalizeImagePath(path: string): string {
+    const normalizedPath = path.startsWith('/assets/') ? path.slice(1) : path;
+    if (!normalizedPath.startsWith('assets/')) {
+      return normalizedPath;
+    }
+
+    return normalizedPath.includes('?')
+      ? `${normalizedPath}&v=${this.assetsVersion}`
+      : `${normalizedPath}?v=${this.assetsVersion}`;
   }
 }

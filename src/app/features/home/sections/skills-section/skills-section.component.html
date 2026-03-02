@@ -13,7 +13,9 @@
     } @else {
       @for (skill of skills; track skill.name) {
         <article class="skill-card" role="listitem">
-          <span class="skill-card__icon" aria-hidden="true">{{ skill.icon }}</span>
+          <span class="skill-card__icon" aria-hidden="true">
+            <img class="skill-card__icon-image" [src]="skill.icon" alt="" loading="lazy" />
+          </span>
           <h3 class="skill-card__name">{{ skill.name }}</h3>
           <p class="skill-card__experience">{{ skill.experience }} de experiencia</p>
         </article>

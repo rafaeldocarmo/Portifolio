@@ -1,80 +1,80 @@
 {
   "professional": [
     {
-      "title": "Plataforma Corporativa de Atendimento",
-      "image": "assets/projects/project-1.svg",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin posuere, felis id ullamcorper efficitur, velit lacus malesuada ex, nec luctus nibh erat vitae mauris.",
-      "technologies": ["Angular", "TypeScript", "SCSS", "Node.js"],
-      "githubUrl": "https://github.com/",
-      "liveUrl": "https://example.com"
+      "title": "Everest Ind",
+      "image": "assets/projects/everest.png",
+      "description": "Desenvolvimento do novo site institucional da Everest.Ind, a partir do layout no Figma até a integração com backend e banco de dados.",
+      "technologies": ["Angular", "TypeScript", "SCSS"],
+      "githubUrl": null,
+      "liveUrl": "https://everest.ind.br"
     },
     {
-      "title": "Dashboard de Indicadores Comerciais",
-      "image": "assets/projects/project-2.svg",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer pulvinar metus a lacus feugiat, in aliquet ipsum vestibulum.",
-      "technologies": ["Angular", "RxJS", "NgRx", "Chart.js"],
-      "githubUrl": "https://github.com/",
-      "liveUrl": "https://example.com"
+      "title": "BW Events",
+      "image": "assets/projects/bw.png",
+      "description": "Desenvolvimento de sistema de gerenciamento de eventos para empresas como Google e IBC, incluindo criação de PWA personalizada para login e credenciamento.",
+      "technologies": ["React", "PrimeReact", "Git"],
+      "githubUrl": null,
+      "liveUrl": "https://bweventstech.com/"
     },
     {
-      "title": "Portal Interno de Equipes",
-      "image": "assets/projects/project-3.svg",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vel consequat mi, in gravida nunc. Aenean et nulla non risus consequat dictum.",
-      "technologies": ["Angular", "Jest", "Sass", "REST API"],
-      "githubUrl": "https://github.com/",
-      "liveUrl": "https://example.com"
+      "title": "MASP",
+      "image": "assets/projects/masp.png",
+      "description": "Sustentação e desenvolvimento de novas páginas e funcionalidades em JavaScript para o site do Museu de Arte de São Paulo Assis Chateaubriand.",
+      "technologies": ["JavaScript", "HTML", "PHP"],
+      "githubUrl": null,
+      "liveUrl": "https://masp.com.br/pt-br"
     }
   ],
   "personal": [
     {
-      "title": "Portifolio Interativo",
-      "image": "assets/projects/project-4.svg",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque commodo condimentum lacinia. Aliquam erat volutpat.",
-      "technologies": ["Angular", "SCSS", "Figma", "Vercel"],
-      "githubUrl": "https://github.com/",
-      "liveUrl": "https://example.com"
+      "title": "Marcador de Lições",
+      "image": "assets/projects/marcadorLicoes.png",
+      "description": "Site desenvolvido para professoras realizarem a marcação de lições de casa. Aplicação conta com autenticação, permissões e mais.",
+      "technologies": ["Next", "CSS", "Prisma", "Next Auth", "Vercel"],
+      "githubUrl": "https://github.com/rafaeldocarmo/MarcadorDeLicoes",
+      "liveUrl": "https://marcador-de-licoes.vercel.app/"
     },
     {
-      "title": "Aplicativo de Tarefas",
-      "image": "assets/projects/project-5.svg",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at nunc quis justo tempor pulvinar. Nulla facilisi.",
-      "technologies": ["TypeScript", "Angular", "Firebase", "PWA"],
-      "githubUrl": "https://github.com/",
-      "liveUrl": "https://example.com"
+      "title": "Automatização de Scripts",
+      "image": "assets/projects/automatizacaoScripts.png",
+      "description": "Site criado para automatizar a geração de scripts para uma base de dados. Aplicação recebe um excel e retorna txt com scripts SQL",
+      "technologies": ["Next", "Vercel"],
+      "githubUrl": "https://github.com/rafaeldocarmo/AutomatizacaoScriptsBaseClaro",
+      "liveUrl": "https://automatizacao-scripts-base-claro.vercel.app/"
     },
     {
-      "title": "Gerador de Conteudo",
-      "image": "assets/projects/project-6.svg",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent a orci vitae arcu posuere malesuada vitae nec ante.",
-      "technologies": ["Angular", "OpenAI API", "Node.js", "Docker"],
-      "githubUrl": "https://github.com/",
-      "liveUrl": "https://example.com"
+      "title": "Desafio AutomaTrade",
+      "image": "assets/projects/automaTrade.png",
+      "description": "Aplicação full stack desenvolvida como code challenge utilizando o T3 Stack. O projeto implementa um SaaS com autenticação, dashboard e gerenciamento de tarefas, demonstrando boas práticas de arquitetura, tipagem forte end-to-end e validação de dados.",
+      "technologies": ["Nextr", "tRPC ", "Drizzle", "Better Auth", "Zod"],
+      "githubUrl": "https://github.com/rafaeldocarmo/DesafioAutomaTrade",
+      "liveUrl": null
     }
   ],
   "academic": [
     {
-      "title": "Sistema de Biblioteca Universitaria",
-      "image": "assets/projects/project-2.svg",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur posuere magna ac sem accumsan bibendum.",
-      "technologies": ["Java", "Spring", "PostgreSQL", "Angular"],
-      "githubUrl": "https://github.com/",
-      "liveUrl": "https://example.com"
+      "title": "MovUp",
+      "image": "assets/projects/movup.png",
+      "description": "Aplicação web para acompanhamento de atividades físicas, desenvolvida em React com integração a APIs REST (Node.js e Python) e persistência em MySQL, utilizando arquitetura modular e escalável.",
+      "technologies": ["React", "Node", "MySQL", "Python"],
+      "githubUrl": "https://github.com/CaueLonghi/MovUp",
+      "liveUrl": null
     },
     {
-      "title": "Projeto de Visao Computacional",
+      "title": "CentralFlix",
       "image": "assets/projects/project-1.svg",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed convallis purus a nisl consequat, at suscipit libero tincidunt.",
-      "technologies": ["Python", "OpenCV", "TensorFlow", "Flask"],
-      "githubUrl": "https://github.com/",
-      "liveUrl": "https://example.com"
+      "description": "Site criado para automatizar a geração de scripts para uma base de dados. Aplicação recebe um excel e retorna txt com scripts SQL",
+      "technologies": ["React", "Node", "MySQL"],
+      "githubUrl": "https://github.com/ppads-2024s1-g10/estruturacao",
+      "liveUrl": null
     },
     {
-      "title": "Laboratorio de UX para Web",
-      "image": "assets/projects/project-3.svg",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean tempus lectus eu leo eleifend, vel suscipit mauris sodales.",
-      "technologies": ["Figma", "Angular", "SCSS", "Usability Testing"],
-      "githubUrl": "https://github.com/",
-      "liveUrl": "https://example.com"
+      "title": "Estimula TEA",
+      "image": "assets/projects/estimulaTea.png",
+      "description": "Plataforma web de estimulação psicomotora desenvolvida com React, Node.js e MySQL, com foco em acessibilidade, componentização escalável e integração completa entre front-end e back-end.",
+      "technologies": ["React", "Node", "MySQL"],
+      "githubUrl": "https://github.com/gustavodetoni/site-tea",
+      "liveUrl": "https://estimula-tea.vercel.app/"
     }
   ]
 }
