@@ -33,7 +33,7 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
 
   readonly navItems = [
     { label: 'Inicio', sectionId: 'presentation-section' },
-    { label: 'Trajetoria', sectionId: 'trajectory-section' },
+    { label: 'Trajetória', sectionId: 'trajectory-section' },
     { label: 'Projetos', sectionId: 'projects-section' },
     { label: 'Habilidades', sectionId: 'skills-section' },
     { label: 'Contato', sectionId: 'contact-section' }

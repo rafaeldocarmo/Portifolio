@@ -21,7 +21,15 @@
   text-align: center;
   font-size: clamp(1.7rem, 2.8vw, 2.35rem);
   letter-spacing: -0.02em;
-  color: #0f172a;
+  color: #f8fbff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 3rem 0.55rem 3rem;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
+  border: 1px solid rgba(191, 219, 254, 0.5);
+  clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+  box-shadow: 0 14px 28px -20px rgba(30, 64, 175, 0.85);
 }
 
 .projects__toggle {

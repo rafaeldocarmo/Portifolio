@@ -61,14 +61,6 @@
       "liveUrl": null
     },
     {
-      "title": "CentralFlix",
-      "image": "assets/projects/project-1.svg",
-      "description": "Site criado para automatizar a geração de scripts para uma base de dados. Aplicação recebe um excel e retorna txt com scripts SQL",
-      "technologies": ["React", "Node", "MySQL"],
-      "githubUrl": "https://github.com/ppads-2024s1-g10/estruturacao",
-      "liveUrl": null
-    },
-    {
       "title": "Estimula TEA",
       "image": "assets/projects/estimulaTea.png",
       "description": "Plataforma web de estimulação psicomotora desenvolvida com React, Node.js e MySQL, com foco em acessibilidade, componentização escalável e integração completa entre front-end e back-end.",
@@ -78,3 +70,4 @@
     }
   ]
 }
+
